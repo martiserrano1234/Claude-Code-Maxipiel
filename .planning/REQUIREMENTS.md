@@ -1,74 +1,59 @@
-# Requirements: Motor de Comisión Maxipiel
+# Requirements: Motor de Ventas — Meta, TikTok y Mayoreo
 
-**Defined:** 2026-09-10
-**Core Value:** Cada acción mueve, de forma medible, la comisión de Sebastián (más clientes o más ticket/margen) en Amazon, Sofía o Shopify.
+**Defined:** 2026-10-30 (reenfoque; reemplaza la versión del 2026-09-10)
+**Core Value:** Convertir Meta Ads, TikTok Ads y mayoreo en ventas reales, medibles y atribuibles a Sebastián.
 
 ## v1 Requirements
 
-### Sofía / Ventas directas
+### Meta Ads
 
-- [ ] **SOFIA-01**: Recuperar el volumen de conversaciones que llegan a Sofía al nivel previo (~300/quincena) reasignando presupuesto de la campaña de Mensajes (sin tocar el flujo de n8n)
-- [ ] **SOFIA-02**: Lanzar una campaña Meta de "proyecto/mayoreo" dirigida a Mensajes que atraiga compradores de volumen y auto-filtre al comprador chico
-- [ ] **SOFIA-03**: Reactivar clientes de Sofía inactivos (compraron y no volvieron) con mensajería dirigida por WhatsApp
+- [ ] **META-01**: Podar las campañas de Meta que gastan sin traer conversaciones/ventas (p. ej. "New Interacción Campaign", ~$588/14d con 0 clics) y reasignar ese presupuesto, con propuesta aprobada por Martín antes de aplicar
+- [ ] **META-02**: Escalar la campaña "Mayoreo / Proyectos - WhatsApp Sofía" que ya trajo venta grande, y sacarla de modo PRUEBA
 
-### Amazon
+### TikTok Ads
 
-- [ ] **AMZN-01**: Subir el margen mensual de Amazon por encima de $30k optimizando ACOS de las 6 campañas AUTO de Amazon Ads
-- [ ] **AMZN-02**: Mejorar la mezcla de producto/ticket en Amazon (empujar productos de mayor margen, bundles)
+- [ ] **TT-01**: Dar de alta TikTok Ads (cuenta, píxel/evento y acceso por API) para Maxipiel
+- [ ] **TT-02**: Lanzar una primera campaña de TikTok enrutada a WhatsApp/Sofía con creativos para tapiceros, con presupuesto aprobado por Martín
 
-### Shopify
+### Mayoreo / venta grande
 
-- [ ] **SHOP-01**: Subir la tasa de conversión del tráfico de Shopify (dejar de quemar presupuesto en visitas que no cierran)
-- [ ] **SHOP-02**: Subir el ticket promedio en Shopify (bundles, "lleva más piel / precio por volumen")
-- [ ] **SHOP-03**: Recompra dirigida a clientes existentes de Shopify
+- [ ] **MAY-01**: Segmentos y creativos de mayoreo replicados a nichos de volumen (náutica, hotelería/restaurantes, tapicería automotriz) en Meta/TikTok
+- [ ] **MAY-02**: Guion de cierre de venta grande para Sofía (calificación por volumen, objeciones, cotización de proyecto) entregado como propuesta de mensajería — sin editar el flujo de n8n
 
-### Google Ads
+### Visibilidad
 
-- [ ] **GADS-01**: Escalar/optimizar campañas de Google Ads Search que mandan clic-a-WhatsApp para alimentar a Sofía (ventas directas = comisión); pausar términos que no cierran y subir los que sí
-- [ ] **GADS-02**: Campañas de Google (Shopping / Performance Max) que llevan tráfico calificado a la tienda Shopify
-
-### Medición y atribución
-
-- [ ] **MEAS-01**: Dejar el clic-a-WhatsApp como conversión medible y confiable en Google Ads (fundamento para escalar GADS con datos)
-- [ ] **MEAS-02**: Tablero de atribución por canal que muestre qué campaña trae qué venta/comisión (Amazon, Sofía, Shopify)
+- [ ] **VIS-01**: Las ventas que entran por Meta, TikTok y mayoreo quedan registradas con su origen en el sistema de atribución existente de la empresa
+- [ ] **VIS-02**: Reporte periódico (mensual) de ventas por canal Meta/TikTok/mayoreo, listo para presentar a Martín
 
 ## v2 Requirements
 
-### Escala
-
-- **SCALE-01**: Playbook replicable de campaña de mayoreo para nuevos segmentos (náutica, hotelería, automotriz)
-- **SCALE-02**: Automatizar reportes de comisión mensuales por canal
+- **MAY-03**: Lista y seguimiento de clientes de mayoreo recurrentes (recompra de volumen)
+- **TT-03**: Contenido UGC/orgánico en TikTok para bajar costo por conversación
 
 ## Out of Scope
 
 | Feature | Reason |
 |---------|--------|
-| Crecimiento en Mercado Libre | No genera comisión para Sebastián; se mantiene operando pero sin esfuerzo del roadmap |
-| Modificar el flujo interno de Sofía en n8n | Se rompe; Felix lo edita a mano — solo mensajería/targeting/campañas que la alimenten |
-| Construir un producto de software nuevo | El programa opera sobre las herramientas ya conectadas |
+| Amazon | Lo cubre otra persona del equipo |
+| Google Ads (incluido clic-a-WhatsApp/MEAS-01) | Canal de otra persona |
+| Infraestructura de WhatsApp y flujo de Sofía en n8n | Los opera otra persona; el flujo se rompe si se edita |
+| Shopify general | Su tráfico principal viene de Google Ads; solo entra lo de mayoreo |
+| Sistema de atribución nuevo | Ya existe uno; solo se suman canales |
 
 ## Traceability
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| SOFIA-01 | Phase 1 | Pending |
-| SOFIA-02 | Phase 1 | Pending |
-| MEAS-01 | Phase 1 | Pending |
-| GADS-01 | Phase 2 | Pending |
-| GADS-02 | Phase 2 | Pending |
-| AMZN-01 | Phase 3 | Pending |
-| AMZN-02 | Phase 3 | Pending |
-| SHOP-01 | Phase 3 | Pending |
-| SHOP-02 | Phase 3 | Pending |
-| SOFIA-03 | Phase 4 | Pending |
-| SHOP-03 | Phase 4 | Pending |
-| MEAS-02 | Phase 5 | Pending |
+| META-01 | Phase 1 | Pending |
+| META-02 | Phase 1 | Pending |
+| VIS-01 | Phase 1 | Pending |
+| TT-01 | Phase 2 | Pending |
+| TT-02 | Phase 2 | Pending |
+| MAY-01 | Phase 3 | Pending |
+| MAY-02 | Phase 3 | Pending |
+| VIS-02 | Phase 4 | Pending |
 
-**Coverage:**
-- v1 requirements: 12 total
-- Mapped to phases: 12 ✓
-- Unmapped: 0
+**Coverage:** 8 v1 · 8 mapeados · 0 huérfanos
 
 ---
-*Requirements defined: 2026-09-10*
-*Last updated: 2026-09-10 — añadidos GADS-01/GADS-02 y re-secuenciado (MEAS-01 antes de Google Ads); traceability remapeada 12/12*
+*Requirements defined: 2026-10-30 · Traceability actualizada: 2026-10-30*

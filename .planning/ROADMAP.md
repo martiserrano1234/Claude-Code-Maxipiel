@@ -1,8 +1,8 @@
-# Roadmap: Motor de Comisión Maxipiel
+# Roadmap: Motor de Ventas — Meta, TikTok y Mayoreo
 
 ## Overview
 
-Programa de crecimiento en cinco fases que mueve la comisión de Sebastián en los canales que la generan (Sofía/ventas directas, Amazon y Shopify), usando Google Ads como fuente de demanda que alimenta dos de ellos. Arrancamos con la palanca más rápida y el fundamento de medición: recuperar el flujo de conversaciones hacia Sofía y dejar el clic-a-WhatsApp como conversión confiable en Google Ads ("primero medir"). Con la medición lista, escalamos Google Ads — la mina de oro — porque Google → WhatsApp → Sofía y Google → Shopify son rutas directas a comisión ("luego escalar"). Después exprimimos margen y ticket en Amazon y Shopify, reactivamos a los clientes que ya compraron, y cerramos con el tablero de atribución que dice qué campaña trae qué comisión. Todo opera sobre las herramientas ya conectadas (Meta Ads, Google Ads, n8n, Shopify Admin API, Amazon Ads). Mercado Libre queda fuera de foco, nunca se toca el flujo interno de Sofía en n8n, y todo cambio de gasto en anuncios se propone a Martín antes de gastar.
+Programa de crecimiento en cuatro fases para convertir en ventas reales y medibles los canales que hoy están desaprovechados: Meta Ads, TikTok Ads y la venta de mayoreo/proyectos. Arrancamos por lo más rápido: Meta Ads ya tiene datos, así que se poda lo que quema presupuesto y se escala la campaña de mayoreo que ya trajo una venta grande. Desde esa misma fase, cada venta queda registrada con su origen en el sistema de atribución que ya existe en la empresa, para que los resultados cuenten desde el día uno. Luego levantamos TikTok Ads desde cero como canal nuevo, después nos especializamos en atraer y cerrar clientes de volumen en ambos canales (incluido un guion de cierre para Sofía), y cerramos con un reporte mensual de ventas por canal listo para presentar. Reglas fijas en todo el programa: nunca se edita el flujo de Sofía en n8n (solo propuestas de mensajería), Amazon, Google Ads, la infraestructura de WhatsApp y Shopify general quedan fuera de alcance, y todo cambio de gasto en anuncios se propone a Martín antes de gastar.
 
 ## Phases
 
@@ -12,77 +12,64 @@ Programa de crecimiento en cinco fases que mueve la comisión de Sebastián en l
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Recuperar el flujo hacia Sofía y medir el clic-a-WhatsApp** - Restaurar las conversaciones perdidas, sumar una campaña de mayoreo y dejar el clic-a-WhatsApp como conversión confiable (fundamento para escalar)
-- [ ] **Phase 2: Google Ads, la mina de oro** - Escalar Search (clic-a-WhatsApp → Sofía) y llevar tráfico calificado a Shopify con Shopping/PMax
-- [ ] **Phase 3: Subir margen y ticket en Amazon y Shopify** - Optimizar ACOS, mezcla de producto y conversión/ticket en las dos tiendas
-- [ ] **Phase 4: Reactivar clientes que dejaron de comprar** - Recompra dirigida a clientes inactivos de Sofía y Shopify
-- [ ] **Phase 5: Atribuir la comisión por canal** - Tablero que muestra qué campaña trae qué venta y qué comisión
+- [ ] **Phase 1: Poseer Meta Ads y registrar cada venta** - Podar lo que quema, escalar la campaña de mayoreo y dejar cada venta registrada con su origen en el sistema de atribución
+- [ ] **Phase 2: Levantar TikTok Ads** - Dar de alta la cuenta con medición y lanzar la primera campaña hacia WhatsApp/Sofía
+- [ ] **Phase 3: Mayoreo y venta grande en todos los canales** - Replicar lo que vende volumen a nichos nuevos en Meta/TikTok y proponer el guion de cierre de venta grande para Sofía
+- [ ] **Phase 4: Reporte de ventas por canal** - Reporte mensual de ventas Meta/TikTok/mayoreo listo para presentar a Martín
 
 ## Phase Details
 
-### Phase 1: Recuperar el flujo hacia Sofía y medir el clic-a-WhatsApp
-**Goal**: Devolver a Sofía el volumen de conversaciones que perdió en sep 2026, empezar a traerle compradores de volumen, y dejar el clic-a-WhatsApp como conversión sólida en Google Ads — el fundamento para escalar con datos. Sin tocar el flujo de n8n.
+### Phase 1: Poseer Meta Ads y registrar cada venta
+**Goal**: Meta Ads deja de quemar dinero y empieza a traer más venta de mayoreo, y cada venta que entra por Meta (o por mayoreo) queda registrada con su origen en el sistema de atribución existente — así los resultados se ven desde el arranque.
 **Depends on**: Nothing (first phase)
-**Requirements**: SOFIA-01, SOFIA-02, MEAS-01
+**Requirements**: META-01, META-02, VIS-01
 **Success Criteria** (what must be TRUE):
-  1. Las conversaciones que llegan a Sofía vuelven a ~300/quincena (recuperando la caída de ~123), con propuesta de reasignación de presupuesto de la campaña de Mensajes aprobada por Martín antes de gastar
-  2. Hay una campaña Meta de "proyecto/mayoreo" activa dirigida a Mensajes que auto-filtra al comprador chico y le manda conversaciones identificables a Sofía, sin cambios en su flujo interno de n8n
-  3. El clic-a-WhatsApp queda como conversión medible y confiable en Google Ads (los 2 pasos pendientes del disparador instalado el 2026-08-05 quedan cerrados)
-  4. Se puede leer en Google Ads cuántos clic-a-WhatsApp genera cada campaña, dejando lista la base para escalar la inversión con datos
-**Plans**: 01-A (MEAS-01, wave 1), 01-B (SOFIA-01, wave 1), 01-C (SOFIA-02, wave 2)
-
-### Phase 2: Google Ads, la mina de oro
-**Goal**: Exprimir Google Ads como fuente de demanda hacia los dos canales que pagan comisión: escalar Search que manda clic-a-WhatsApp a Sofía y llevar tráfico calificado a la tienda Shopify con Shopping/Performance Max — apoyándose en la conversión ya medible de la Phase 1.
-**Depends on**: Phase 1 (necesita el clic-a-WhatsApp medible para escalar con datos)
-**Requirements**: GADS-01, GADS-02
-**Success Criteria** (what must be TRUE):
-  1. Las campañas de Search que mandan clic-a-WhatsApp escalan con presupuesto propuesto y aprobado por Martín: suben los términos que cierran y se pausan los que no
-  2. Sofía recibe más conversaciones atribuibles a Google Ads, medibles vía la conversión de clic-a-WhatsApp de la Phase 1
-  3. Existe al menos una campaña de Google (Shopping o Performance Max) activa que lleva tráfico calificado a la tienda Shopify
-  4. Se puede leer el costo por clic-a-WhatsApp y el tráfico a Shopify por campaña para decidir dónde meter más presupuesto
+  1. Las campañas de Meta que gastan sin traer conversaciones/ventas (como "New Interacción Campaign", ~$588/14d con 0 clics) están pausadas, y su presupuesto se reasignó según una propuesta que Martín aprobó antes de mover dinero
+  2. La campaña "Mayoreo / Proyectos - WhatsApp Sofía" ya no está en modo PRUEBA, corre con más presupuesto aprobado y sigue trayendo conversaciones de volumen a Sofía
+  3. Una venta que entra por Meta o por mayoreo aparece en el sistema de atribución de la empresa con su origen correcto (canal y campaña), y el mismo mecanismo queda listo para recibir TikTok cuando arranque
+  4. Se puede responder con datos "¿cuánto vendió Meta este mes?" consultando el sistema de atribución, sin armar cuentas a mano
 **Plans**: TBD
 
-### Phase 3: Subir margen y ticket en Amazon y Shopify
-**Goal**: Sacar más margen y más ticket de los dos canales de tienda: bajar ACOS y mejorar mezcla en Amazon, y convertir mejor + subir el ticket en Shopify sin quemar presupuesto.
-**Depends on**: Phase 2
-**Requirements**: AMZN-01, AMZN-02, SHOP-01, SHOP-02
+### Phase 2: Levantar TikTok Ads
+**Goal**: TikTok Ads existe como canal de venta de Maxipiel: cuenta dada de alta con medición, y una primera campaña dirigida a tapiceros que manda conversaciones a WhatsApp/Sofía.
+**Depends on**: Phase 1 (reusa el registro de origen en el sistema de atribución)
+**Requirements**: TT-01, TT-02
 **Success Criteria** (what must be TRUE):
-  1. El margen mensual de Amazon supera los $30k (base del bono de Sebastián) con ACOS bajo control en las 6 campañas AUTO
-  2. La mezcla de Amazon empuja productos de mayor margen y/o bundles, no solo el producto ancla
-  3. La tasa de conversión del tráfico de Shopify sube y se deja de pagar por visitas que no cierran
-  4. El ticket promedio de Shopify sube vía bundles o precio por volumen ("lleva más piel")
+  1. Maxipiel tiene cuenta de TikTok Ads activa, con píxel/evento de conversión funcionando y acceso por API para consultar y operar campañas
+  2. Hay una primera campaña de TikTok corriendo con creativos pensados para tapiceros y presupuesto aprobado por Martín antes de gastar
+  3. Llegan conversaciones a Sofía que se pueden identificar como venidas de TikTok, sin ningún cambio en el flujo de n8n
+  4. Las ventas que cierran desde TikTok quedan registradas con origen "TikTok" en el sistema de atribución
 **Plans**: TBD
-**UI hint**: yes
 
-### Phase 4: Reactivar clientes que dejaron de comprar
-**Goal**: Traer de vuelta ingresos que ya existían: clientes que compraron una vez y no volvieron, con recompra dirigida por canal.
+### Phase 3: Mayoreo y venta grande en todos los canales
+**Goal**: Atraer y cerrar más clientes de volumen en Meta y TikTok: lo que ya vendió en mayoreo se replica a nichos nuevos, y Sofía tiene un guion propuesto para cerrar la venta grande.
+**Depends on**: Phase 2 (necesita TikTok activo para replicar mayoreo en ambos canales)
+**Requirements**: MAY-01, MAY-02
+**Success Criteria** (what must be TRUE):
+  1. Hay segmentos y creativos de mayoreo corriendo para nichos de volumen (náutica, hotelería/restaurantes, tapicería automotriz) en Meta y/o TikTok, con presupuesto aprobado por Martín
+  2. Llegan conversaciones de clientes de volumen desde esos nichos, identificables por nicho y canal
+  3. Existe un guion de cierre de venta grande para Sofía (calificación por volumen, manejo de objeciones, cotización de proyecto) entregado como propuesta de mensajería, sin editar el flujo de n8n
+  4. Las ventas de mayoreo que salen de estos nichos se registran con su origen en el sistema de atribución
+**Plans**: TBD
+
+### Phase 4: Reporte de ventas por canal
+**Goal**: Martín puede ver cada mes, en un solo reporte, cuánto vendieron Meta, TikTok y mayoreo, para decidir dónde meter o quitar presupuesto.
 **Depends on**: Phase 3
-**Requirements**: SOFIA-03, SHOP-03
+**Requirements**: VIS-02
 **Success Criteria** (what must be TRUE):
-  1. Existe un segmento identificado de clientes inactivos de Sofía y de Shopify (compraron y no volvieron)
-  2. Se envía mensajería de reactivación por WhatsApp a inactivos de Sofía y genera nuevas conversaciones/ventas, sin tocar el flujo interno de n8n
-  3. Se activa recompra dirigida a clientes existentes de Shopify (email/anuncio/mensaje) que produce pedidos repetidos medibles
-**Plans**: TBD
-
-### Phase 5: Atribuir la comisión por canal
-**Goal**: Saber, con números confiables, qué campaña trae qué venta y qué comisión, para decidir dónde invertir — cerrando el ciclo de medición que arrancó en la Phase 1.
-**Depends on**: Phase 4
-**Requirements**: MEAS-02
-**Success Criteria** (what must be TRUE):
-  1. Existe un tablero de atribución que muestra ventas/comisión por canal (Amazon, Sofía, Shopify)
-  2. Se puede leer qué campaña específica (Google Ads, Meta, etc.) aporta a la comisión de Sebastián
-  3. El tablero sirve para decidir dónde subir o bajar presupuesto, con la propuesta de gasto aprobada por Martín antes de mover dinero
+  1. Existe un reporte mensual con ventas, gasto y costo por venta de Meta, TikTok y mayoreo, alimentado por el sistema de atribución
+  2. El primer reporte mensual se entregó a Martín y se entiende sin explicaciones extra
+  3. El reporte deja claro qué campaña/nicho conviene subir y cuál bajar, como base para la siguiente propuesta de presupuesto
 **Plans**: TBD
 
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
+Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Recuperar el flujo hacia Sofía y medir el clic-a-WhatsApp | 0/TBD | Not started | - |
-| 2. Google Ads, la mina de oro | 0/TBD | Not started | - |
-| 3. Subir margen y ticket en Amazon y Shopify | 0/TBD | Not started | - |
-| 4. Reactivar clientes que dejaron de comprar | 0/TBD | Not started | - |
-| 5. Atribuir la comisión por canal | 0/TBD | Not started | - |
+| 1. Poseer Meta Ads y registrar cada venta | 0/TBD | Not started | - |
+| 2. Levantar TikTok Ads | 0/TBD | Not started | - |
+| 3. Mayoreo y venta grande en todos los canales | 0/TBD | Not started | - |
+| 4. Reporte de ventas por canal | 0/TBD | Not started | - |
