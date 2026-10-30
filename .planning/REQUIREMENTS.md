@@ -12,7 +12,7 @@
 
 ### TikTok Ads
 
-- [ ] **TT-01**: Tomar la cuenta de TikTok Ads que ya existe (advertiser 7645429283556573191): acceso operativo, evento de conversión de la tienda funcionando y claridad de quién maneja TikTok Shop
+- [ ] **TT-01**: Tomar la cuenta de TikTok Ads que ya existe (advertiser 7645429283556573191): conectada por el MCP oficial de TikTok, con el evento de conversión de la tienda funcionando, y TikTok Shop (hoy sin quien lo maneje) bajo gestión de Sebastián
 - [ ] **TT-02**: Lanzar una primera campaña de TikTok enrutada a WhatsApp/Sofía con creativos para tapiceros, con presupuesto aprobado por Martín
 
 ### Mayoreo / venta grande

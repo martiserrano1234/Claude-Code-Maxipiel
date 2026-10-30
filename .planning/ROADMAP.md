@@ -2,7 +2,7 @@
 
 ## Overview
 
-Programa de crecimiento en cuatro fases para convertir en ventas reales y medibles los canales que hoy están desaprovechados: Meta Ads, TikTok Ads y la venta de mayoreo/proyectos. Arrancamos por lo más rápido: Meta Ads ya tiene datos, así que se poda lo que quema presupuesto y se escala la campaña de mayoreo que ya trajo una venta grande. Desde esa misma fase, cada venta queda registrada con su origen en el sistema de atribución que ya existe en la empresa, para que los resultados cuenten desde el día uno. Luego activamos TikTok Ads sobre la cuenta que ya existe (TikTok Shop ya es la fuente #1 de pedidos de la tienda), después nos especializamos en atraer y cerrar clientes de volumen en ambos canales (incluido un guion de cierre para Sofía), y cerramos con un reporte mensual de ventas por canal listo para presentar. Reglas fijas en todo el programa: nunca se edita el flujo de Sofía en n8n (solo propuestas de mensajería), Amazon, Google Ads, la infraestructura de WhatsApp y Shopify general quedan fuera de alcance, y todo cambio de gasto en anuncios se propone a Martín antes de gastar.
+Programa de crecimiento en cuatro fases para convertir en ventas reales y medibles los canales que hoy están desaprovechados: Meta Ads, TikTok Ads y la venta de mayoreo/proyectos. Arrancamos por lo más rápido: Meta Ads ya tiene datos, así que se poda lo que quema presupuesto y se escala la campaña de mayoreo que ya trajo una venta grande. Desde esa misma fase, cada venta queda registrada con su origen en el sistema de atribución que ya existe en la empresa, para que los resultados cuenten desde el día uno. Luego activamos TikTok Ads sobre la cuenta que ya existe y reactivamos TikTok Shop (hoy sin quien lo maneje), después nos especializamos en atraer y cerrar clientes de volumen en ambos canales (incluido un guion de cierre para Sofía), y cerramos con un reporte mensual de ventas por canal listo para presentar. Reglas fijas en todo el programa: nunca se edita el flujo de Sofía en n8n (solo propuestas de mensajería), Amazon, Google Ads, la infraestructura de WhatsApp y Shopify general quedan fuera de alcance, y todo cambio de gasto en anuncios se propone a Martín antes de gastar.
 
 ## Phases
 
@@ -31,7 +31,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: TBD
 
 ### Phase 2: Levantar TikTok Ads
-**Goal**: TikTok Ads se convierte en canal de venta activo de Maxipiel: se toma la cuenta que ya existe (advertiser 7645429283556573191, ya conectada al sistema de atribución) y se aprovecha que TikTok Shop ya es la fuente #1 de pedidos de la tienda (36 de 66 en sep 2026), con campañas hacia la tienda y hacia WhatsApp/Sofía.
+**Goal**: TikTok Ads se convierte en canal de venta activo de Maxipiel: se toma la cuenta que ya existe (advertiser 7645429283556573191, ya conectada al sistema de atribución) y se reactiva TikTok Shop, que hoy no tiene quien lo maneje: en oct 2026 trajo 10 de 40 pedidos de Shopify pero solo $5,646 de $103,196 (5%), con ticket promedio ~$565 contra ~$3,000 de la tienda en línea. Campañas hacia TikTok Shop/tienda y hacia WhatsApp/Sofía.
 **Depends on**: Phase 1 (mismo criterio de medición por origen)
 **Requirements**: TT-01, TT-02
 **Success Criteria** (what must be TRUE):
