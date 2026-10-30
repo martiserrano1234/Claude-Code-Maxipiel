@@ -1,18 +1,18 @@
 # Requirements: Motor de Ventas — Meta, TikTok y Mayoreo
 
 **Defined:** 2026-10-30 (reenfoque; reemplaza la versión del 2026-09-10)
-**Core Value:** Convertir Meta Ads, TikTok Ads y mayoreo en ventas reales, medibles y atribuibles a Sebastián.
+**Core Value:** Convertir Meta Ads, TikTok Ads y mayoreo en ventas reales, medibles y atribuibles por canal.
 
 ## v1 Requirements
 
 ### Meta Ads
 
-- [ ] **META-01**: Podar las campañas de Meta que gastan sin traer conversaciones/ventas (p. ej. "New Interacción Campaign", ~$588/14d con 0 clics) y reasignar ese presupuesto, con propuesta aprobada por Martín antes de aplicar
+- [ ] **META-01**: Podar las campañas de Meta que gastan sin traer conversaciones/ventas (hoy: las de tráfico a la web, ~$95/día con casi 0 pláticas; "New Interacción" ya quedó pausada en oct 2026) y reasignar ese presupuesto, con OK de Martín antes de aplicar
 - [ ] **META-02**: Escalar la campaña "Mayoreo / Proyectos - WhatsApp Sofía" que ya trajo venta grande, y sacarla de modo PRUEBA
 
 ### TikTok Ads
 
-- [ ] **TT-01**: Dar de alta TikTok Ads (cuenta, píxel/evento y acceso por API) para Maxipiel
+- [ ] **TT-01**: Tomar la cuenta de TikTok Ads que ya existe (advertiser 7645429283556573191): acceso operativo, evento de conversión de la tienda funcionando y claridad de quién maneja TikTok Shop
 - [ ] **TT-02**: Lanzar una primera campaña de TikTok enrutada a WhatsApp/Sofía con creativos para tapiceros, con presupuesto aprobado por Martín
 
 ### Mayoreo / venta grande
@@ -22,7 +22,7 @@
 
 ### Visibilidad
 
-- [ ] **VIS-01**: Las ventas que entran por Meta, TikTok y mayoreo quedan registradas con su origen en el sistema de atribución existente de la empresa
+- [ ] **VIS-01**: Las ventas que entran por Meta, TikTok y mayoreo quedan registradas con su origen en el sistema de atribución existente (ya lo hace solo si los anuncios son clic-a-WhatsApp o llevan UTM): asegurar que las campañas cumplan eso y comprobarlo en la pantalla
 - [ ] **VIS-02**: Reporte periódico (mensual) de ventas por canal Meta/TikTok/mayoreo, listo para presentar a Martín
 
 ## v2 Requirements

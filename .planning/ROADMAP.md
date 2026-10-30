@@ -2,7 +2,7 @@
 
 ## Overview
 
-Programa de crecimiento en cuatro fases para convertir en ventas reales y medibles los canales que hoy están desaprovechados: Meta Ads, TikTok Ads y la venta de mayoreo/proyectos. Arrancamos por lo más rápido: Meta Ads ya tiene datos, así que se poda lo que quema presupuesto y se escala la campaña de mayoreo que ya trajo una venta grande. Desde esa misma fase, cada venta queda registrada con su origen en el sistema de atribución que ya existe en la empresa, para que los resultados cuenten desde el día uno. Luego levantamos TikTok Ads desde cero como canal nuevo, después nos especializamos en atraer y cerrar clientes de volumen en ambos canales (incluido un guion de cierre para Sofía), y cerramos con un reporte mensual de ventas por canal listo para presentar. Reglas fijas en todo el programa: nunca se edita el flujo de Sofía en n8n (solo propuestas de mensajería), Amazon, Google Ads, la infraestructura de WhatsApp y Shopify general quedan fuera de alcance, y todo cambio de gasto en anuncios se propone a Martín antes de gastar.
+Programa de crecimiento en cuatro fases para convertir en ventas reales y medibles los canales que hoy están desaprovechados: Meta Ads, TikTok Ads y la venta de mayoreo/proyectos. Arrancamos por lo más rápido: Meta Ads ya tiene datos, así que se poda lo que quema presupuesto y se escala la campaña de mayoreo que ya trajo una venta grande. Desde esa misma fase, cada venta queda registrada con su origen en el sistema de atribución que ya existe en la empresa, para que los resultados cuenten desde el día uno. Luego activamos TikTok Ads sobre la cuenta que ya existe (TikTok Shop ya es la fuente #1 de pedidos de la tienda), después nos especializamos en atraer y cerrar clientes de volumen en ambos canales (incluido un guion de cierre para Sofía), y cerramos con un reporte mensual de ventas por canal listo para presentar. Reglas fijas en todo el programa: nunca se edita el flujo de Sofía en n8n (solo propuestas de mensajería), Amazon, Google Ads, la infraestructura de WhatsApp y Shopify general quedan fuera de alcance, y todo cambio de gasto en anuncios se propone a Martín antes de gastar.
 
 ## Phases
 
@@ -24,18 +24,18 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Depends on**: Nothing (first phase)
 **Requirements**: META-01, META-02, VIS-01
 **Success Criteria** (what must be TRUE):
-  1. Las campañas de Meta que gastan sin traer conversaciones/ventas (como "New Interacción Campaign", ~$588/14d con 0 clics) están pausadas, y su presupuesto se reasignó según una propuesta que Martín aprobó antes de mover dinero
+  1. Las campañas de Meta que gastan sin traer conversaciones/ventas están pausadas o recortadas ("New Interacción" ya quedó pausada en oct 2026; hoy el foco son las de tráfico a la web, ~$95/día con casi 0 pláticas y 0 pedidos de tienda atribuidos a Meta), y su presupuesto se reasignó a lo que sí trae pláticas, con el OK de Martín
   2. La campaña "Mayoreo / Proyectos - WhatsApp Sofía" ya no está en modo PRUEBA, corre con más presupuesto aprobado y sigue trayendo conversaciones de volumen a Sofía
-  3. Una venta que entra por Meta o por mayoreo aparece en el sistema de atribución de la empresa con su origen correcto (canal y campaña), y el mismo mecanismo queda listo para recibir TikTok cuando arranque
-  4. Se puede responder con datos "¿cuánto vendió Meta este mes?" consultando el sistema de atribución, sin armar cuentas a mano
+  3. Las campañas de Meta son de clic-a-WhatsApp (o llevan UTM de facebook/instagram si van a la tienda), de modo que el sistema de atribución existente las registra solo como META_WHATSAPP / META_TIENDA con su ID de anuncio — no se construye nada nuevo
+  4. Se comprueba en la pantalla de atribución existente que las ventas de Meta del mes aparecen con su origen y anuncio, y se puede responder "¿cuánto vendió Meta este mes?" sin armar cuentas a mano
 **Plans**: TBD
 
 ### Phase 2: Levantar TikTok Ads
-**Goal**: TikTok Ads existe como canal de venta de Maxipiel: cuenta dada de alta con medición, y una primera campaña dirigida a tapiceros que manda conversaciones a WhatsApp/Sofía.
-**Depends on**: Phase 1 (reusa el registro de origen en el sistema de atribución)
+**Goal**: TikTok Ads se convierte en canal de venta activo de Maxipiel: se toma la cuenta que ya existe (advertiser 7645429283556573191, ya conectada al sistema de atribución) y se aprovecha que TikTok Shop ya es la fuente #1 de pedidos de la tienda (36 de 66 en sep 2026), con campañas hacia la tienda y hacia WhatsApp/Sofía.
+**Depends on**: Phase 1 (mismo criterio de medición por origen)
 **Requirements**: TT-01, TT-02
 **Success Criteria** (what must be TRUE):
-  1. Maxipiel tiene cuenta de TikTok Ads activa, con píxel/evento de conversión funcionando y acceso por API para consultar y operar campañas
+  1. Sebastián tiene acceso operativo a la cuenta de TikTok Ads existente (por API o Business Center), con el evento de conversión de la tienda funcionando, y se sabe quién maneja hoy TikTok Shop
   2. Hay una primera campaña de TikTok corriendo con creativos pensados para tapiceros y presupuesto aprobado por Martín antes de gastar
   3. Llegan conversaciones a Sofía que se pueden identificar como venidas de TikTok, sin ningún cambio en el flujo de n8n
   4. Las ventas que cierran desde TikTok quedan registradas con origen "TikTok" en el sistema de atribución
