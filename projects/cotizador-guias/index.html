@@ -453,7 +453,7 @@
     const N8N = 'https://primary-production-dc7a.up.railway.app/webhook';
     let cotizacionData = null;
     let selectedRate = null;
-    let selectedFuente = 'skydropx';
+    let selectedFuente = 'soloenvios';   // Skydropx ya no se cotiza (2026-12-09)
     let formData = null;
 
     const $ = id => document.getElementById(id);
@@ -756,7 +756,7 @@
       const masBarata = rates[0];
 
       $('listaPrecios').innerHTML = rates.map((rate, i) => {
-        const fuente = rate.fuente || 'skydropx';
+        const fuente = rate.fuente || 'soloenvios';
         const nombreFuente = fuenteNombre[fuente] || fuente;
         const esMejor = rate === masBarata;
         return `
@@ -796,7 +796,7 @@
       document.querySelectorAll('.carrier-card').forEach(c => c.classList.remove('selected'));
       el.classList.add('selected');
       selectedRate = rateId;
-      selectedFuente = fuente || 'skydropx';
+      selectedFuente = fuente || 'soloenvios';
       $('btnGenerarGuia').disabled = false;
       $('btnGenerarGuia').textContent = `Generar guía con ${fuenteNombre[selectedFuente] || selectedFuente} →`;
     }
