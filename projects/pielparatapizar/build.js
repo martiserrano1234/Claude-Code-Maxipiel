@@ -32,10 +32,11 @@ const stockMinimo = Math.min(...items.map(x => x.inv || 0));
 
 const WA = 'https://wa.me/5214791424121';
 const MSG = encodeURIComponent('Hola Maxipiel, quiero cotizar piel para tapizar.');
-// Colección "Hojas de Piel" (39 productos). Es el destino correcto para esta
+// Colección "Hojas de Piel" (60 productos al 2026-12-10). Es el destino correcto para esta
 // landing: el comprador que busca "piel para tapizar" quiere la hoja, no una
 // categoría de mueble. Verificado 2026-08-05.
 const TIENDA = 'https://www.maxipiel.com/collections/catalogo-hojas-piel';
+const PERFORADA = 'https://www.maxipiel.com/collections/piel-perforada';
 const TEL = '4772095652';
 
 const foto = (url, w) => `${url}?width=${w}`;
@@ -55,8 +56,11 @@ const swatches = items.map((it, i) => `
           <span>${it.t}</span>
         </a>`).join('');
 
-// mosaico del hero: 4 fotos reales
-const mosaico = items.slice(0, 4).map((it, i) => `
+// mosaico del hero: 4 fotos reales. Se eligen las fotos de piel en espiral (se ven mejor que los recortes planos);
+// si alguno de esos colores ya no está, se rellena con los primeros de la lista.
+const HERO = ['cuero-top-grain-king-ranch', 'cuero-top-grain-miel', 'cuero-top-grain-camel', 'cuero-top-grain-rojo-quemado'];
+const heroItems = HERO.map(h => items.find(x => x.h === h)).filter(Boolean).concat(items).filter((x, i, arr) => arr.indexOf(x) === i).slice(0, 4);
+const mosaico = heroItems.map((it, i) => `
         <img src="${foto(it.img, 420)}" alt="Piel color ${it.t}" ${i < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} width="420" height="420">`).join('');
 
 const html = `<!doctype html>
@@ -72,7 +76,7 @@ const html = `<!doctype html>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Piel para Tapizar | ${items.length} colores en existencia">
 <meta property="og:description" content="Cuero top grain para tapicería. Hoja completa de 5 m² desde $2,590. Desde León, Gto. a todo México.">
-<meta property="og:image" content="${foto(items[0].img, 1200)}">
+<meta property="og:image" content="${foto(heroItems[0].img, 1200)}">
 <meta property="og:locale" content="es_MX">
 <link rel="preconnect" href="https://cdn.shopify.com">
 <link rel="preload" href="fonts/rubik-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -303,7 +307,7 @@ ${spriteWA}
   <div class="wrap">
     <div>
       <h1 data-anim="up">Piel para tapizar,<br><b>${items.length} colores</b> en existencia</h1>
-      <p class="sub" data-anim="up">Cuero top grain para salas, sillones, sillas y automotriz. Te vendemos una hoja o el material de todo un taller.</p>
+      <p class="sub" data-anim="up">Cuero top grain para salas, sillones, sillas y automotriz, liso o perforado. Te vendemos una hoja o el material de todo un taller.</p>
       <div class="hero-cta" data-anim="up">
         ${btnWA('wa-hero', 'Cotizar por WhatsApp')}
         <a class="btn-sec" id="store-hero" href="${TIENDA}" target="_blank" rel="noopener">Ver catálogo completo</a>
@@ -318,7 +322,7 @@ ${spriteWA}
   <div class="wrap">
     <div data-anim="up"><b data-cuenta="${stockTotal}">+${stockRedondo}</b><span>cueros en almacén hoy</span></div>
     <div data-anim="up"><b>${items.length}</b><span>colores listos para salir</span></div>
-    <div data-anim="up"><b>Mismo día</b><span>entrega en León, envíos a todo México</span></div>
+    <div data-anim="up"><b>Envío gratis</b><span>desde $1,199 a todo México. En León, el mismo día</span></div>
   </div>
 </div>
 
@@ -349,9 +353,10 @@ ${spriteWA}
           <div class="cifra">$1,340</div>
         </div>
         <div class="pz chico">
-          <h3>Entero perforado</h3>
-          <p class="med">Para asientos que necesitan respirar</p>
-          <div class="cifra">$3,250</div>
+          <h3>Piel perforada</h3>
+          <p class="med">Medio cuero · 30 colores · entero $3,250</p>
+          <div class="cifra">$1,625</div>
+          <p>Para asientos que necesitan respirar. <a href="${PERFORADA}" target="_blank" rel="noopener">Ver los colores perforados</a></p>
         </div>
       </div>
     </div>
@@ -400,7 +405,10 @@ ${spriteWA}
       <p>Genuina. Es cuero top grain, la capa superior de la piel. Nada de vinil, cuerina ni sintéticos.</p></details>
 
     <details><summary>¿Hacen envíos fuera de León?</summary>
-      <p>Sí, por paquetería a todo México. En León entregamos local, normalmente el mismo día.</p></details>
+      <p>Sí, por paquetería a todo México, y el envío es gratis en compras desde $1,199. En León entregamos local, normalmente el mismo día.</p></details>
+
+    <details><summary>¿Tienen piel perforada?</summary>
+      <p>Sí, en 30 colores: medio cuero $1,625 y cuero entero $3,250. Es la que se usa en centros de asiento y asientos ventilados porque deja respirar la piel. <a href="${PERFORADA}" target="_blank" rel="noopener">Ver los colores perforados</a>.</p></details>
 
     <details><summary>¿Puedo ver el color antes de comprar?</summary>
       <p>Las fotos de los colores son del material real. Si quieres verlo de cerca te mandamos más fotos y video por WhatsApp, y si estás en León puedes pasar al local.</p></details>
