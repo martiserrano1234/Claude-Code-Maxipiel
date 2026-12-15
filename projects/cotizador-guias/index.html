@@ -466,6 +466,19 @@
       </div>
       <div id="listaPrecios" class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6"></div>
 
+      <!-- Entrega en sucursal ("ocurre"), 2026-12-15: solo sale con tarifas que la admiten -->
+      <div id="bloqueSucursal" class="hidden mb-4 border border-amber-200 bg-amber-50 rounded-xl p-4">
+        <label class="flex items-center gap-2 text-sm font-semibold text-amber-800 cursor-pointer">
+          <input type="checkbox" id="chkSucursal" class="w-4 h-4">
+          📍 El cliente recoge en sucursal (ocurre)
+        </label>
+        <p id="avisoSucursal" class="hidden text-xs text-amber-800 mt-2"></p>
+        <div id="zonaSucursal" class="hidden mt-3">
+          <select id="selSucursal" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm"></select>
+          <p id="estadoSucursal" class="text-xs text-gray-500 mt-1"></p>
+        </div>
+      </div>
+
       <!-- Botón generar guía -->
       <button id="btnGenerarGuia" disabled
         class="w-full bg-green-700 hover:bg-green-800 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-semibold py-3 px-6 rounded-xl transition-colors text-sm">
@@ -869,6 +882,7 @@
       const elegida = mantenerSeleccion ? selectedRate : null;
       selectedRate = null;
       $('btnGenerarGuia').disabled = true;
+      $('bloqueSucursal').classList.add('hidden');
       const valorSeguro = valorSeguroActual();
 
       if (rates.length === 0) {
@@ -931,7 +945,68 @@
       selectedFuente = fuente || 'soloenvios';
       $('btnGenerarGuia').disabled = false;
       $('btnGenerarGuia').textContent = `Generar guía con ${fuenteNombre[selectedFuente] || selectedFuente} →`;
+      prepararSucursal();
     }
+
+    // ===== ENTREGA EN SUCURSAL ("OCURRE"), 2026-12-15 =====
+    // Algunas tarifas (p. ej. Estafeta a pueblos chicos) SOLO entregan en sucursal: la plataforma pide el id de la
+    // sucursal. Las sucursales las da el flujo n8n "Guías — Sucursales (ocurre)" (webhook sucursales-guia).
+    const sucursalesCache = {};          // rate_id -> lista de sucursales
+    const soloSucursal = new Set();      // tarifas que la plataforma rechazó por no llevar sucursal
+    const rateDe = (id) => ((cotizacionData && cotizacionData.rates) || []).find(r => r.id === id) || null;
+    const pideOcurre = () => /ocurre|sucursal/i.test(((formData && formData.referencia) || ''));
+
+    function prepararSucursal(aviso) {
+      const rate = rateDe(selectedRate);
+      const forzada = soloSucursal.has(selectedRate);
+      const admite = forzada || (rate && rate.office_delivery === true && selectedFuente === 'soloenvios');
+      $('bloqueSucursal').classList.toggle('hidden', !admite);
+      $('avisoSucursal').classList.toggle('hidden', !aviso);
+      $('avisoSucursal').textContent = aviso || '';
+      if (!admite) { $('chkSucursal').checked = false; $('zonaSucursal').classList.add('hidden'); return; }
+      $('chkSucursal').disabled = forzada;
+      $('chkSucursal').checked = forzada || pideOcurre();
+      cambioSucursal();
+    }
+
+    async function cambioSucursal() {
+      const activa = $('chkSucursal').checked;
+      $('zonaSucursal').classList.toggle('hidden', !activa);
+      if (!activa) return;
+      const rateId = selectedRate;
+      const sel = $('selSucursal');
+      if (!sucursalesCache[rateId]) {
+        sel.innerHTML = '<option value="">Buscando sucursales...</option>';
+        sel.disabled = true;
+        $('estadoSucursal').textContent = '';
+        try {
+          const r = await fetch(`${N8N}/sucursales-guia`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ rate_id: rateId, cp: (formData && formData.cp_destino) || '' })
+          });
+          const j = await r.json();
+          if (!j.ok) throw new Error(j.error || 'sin respuesta');
+          sucursalesCache[rateId] = j.sucursales || [];
+        } catch (err) {
+          if (selectedRate !== rateId) return;
+          sel.innerHTML = '<option value="">No se pudieron cargar</option>';
+          $('estadoSucursal').textContent = 'Error: ' + (err.message || err) + '. Destilda y vuelve a tildar para reintentar.';
+          return;
+        }
+      }
+      if (selectedRate !== rateId) return;   // cambiaron de tarifa mientras cargaba
+      const lista = sucursalesCache[rateId];
+      sel.disabled = false;
+      if (!lista.length) {
+        sel.innerHTML = '<option value="">Esta paquetería no tiene sucursal cerca</option>';
+        $('estadoSucursal').textContent = 'Elige otra paquetería o manda a domicilio.';
+        return;
+      }
+      sel.innerHTML = (lista.length > 1 ? '<option value="">Elige la sucursal...</option>' : '') + lista.map(s =>
+        `<option value="${esc(s.id)}">${esc(s.nombre)} — ${esc([s.direccion, s.colonia, s.cp, s.ciudad].filter(Boolean).join(', '))}</option>`).join('');
+      $('estadoSucursal').textContent = lista.length + ' sucursal' + (lista.length > 1 ? 'es' : '') + ', la más cercana primero. Avísale al cliente cuál es.';
+    }
+    $('chkSucursal').addEventListener('change', cambioSucursal);
 
     // Generar guía
     $('btnGenerarGuia').addEventListener('click', async () => {
@@ -946,6 +1021,14 @@
         return;
       }
 
+      const conSucursal = !$('bloqueSucursal').classList.contains('hidden') && $('chkSucursal').checked;
+      const sucursalId = conSucursal ? $('selSucursal').value : '';
+      if (conSucursal && !sucursalId) {
+        toast('Elige la sucursal donde el cliente va a recoger', 'error');
+        $('selSucursal').focus();
+        return;
+      }
+
       $('btnGenerarGuia').disabled = true; // evita doble clic = guía duplicada
       hideAll();
       show('loadingGuia');
@@ -956,6 +1039,7 @@
         quotation_id: (cotizacionData.quotations || {})[selectedFuente] || cotizacionData.id,
         rate_id: selectedRate
       };
+      if (sucursalId) payload.office_delivery_point_id = sucursalId;   // Build Body manda office_delivery: true
 
       let res = null, data = null;
       try {
@@ -974,6 +1058,15 @@
 
       if (!res.ok || !data || data.ok === false) {
         // 4xx de la plataforma = la guía NO se creó y NO se cobró: se puede corregir y reintentar.
+        if (data && data.no_se_creo && /office_delivery/i.test(data.error || '') && !sucursalId) {
+          // Tarifa que solo entrega en sucursal: no hay que recotizar, solo elegir la sucursal y volver a darle.
+          soloSucursal.add(selectedRate);
+          show('resultados');
+          $('btnGenerarGuia').disabled = false;
+          prepararSucursal('Esta tarifa solo entrega en sucursal (no se creó ni se cobró nada). Elige la sucursal y dale "Generar guía" otra vez.');
+          $('bloqueSucursal').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
         if (data && data.no_se_creo) {
           showError(`
             <strong>La plataforma rechazó la guía: no se creó ni se cobró.</strong><br>
